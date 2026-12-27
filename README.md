@@ -19,7 +19,7 @@ Check a fintech or payments research note against **your own source pack**. Ever
 
 | Desktop home | Mobile home |
 |:---:|:---:|
-| ![Claimcheck desktop home page design](public/images/claimcheck-desktop.png) | ![Claimcheck mobile home page design](public/images/claimcheck-mobile.png) |
+| ![Claimcheck desktop home page design](public/images/claimcheck-desktop.jpg) | ![Claimcheck mobile home page design](public/images/claimcheck-mobile.png) |
 
 </div>
 
