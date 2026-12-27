@@ -1,0 +1,12 @@
+import { z } from 'zod';
+export const VerdictSchema = z.enum(['Supported','Contradicted','Unclear','Not checkable']);
+export const ConfidenceSchema = z.enum(['Low','Medium','High']);
+export const SourceSchema = z.object({ id:z.string().min(1).max(100), name:z.string().min(1).max(200), text:z.string().min(1).max(300_000), pages:z.array(z.string().max(300_000)).max(500).optional().refine(p=>!p||p.reduce((n,x)=>n+x.length,0)<=300_000,'Source text must be at most 300,000 characters.'), link:z.string().url().refine(v=>/^https?:\/\//i.test(v),'Only http and https links are allowed.').optional(), fictional:z.boolean().optional() });
+export const CheckInputSchema = z.object({ document:z.string().min(50).max(50_000), sources:z.array(SourceSchema).min(1).max(10) });
+export const RawJudgementSchema = z.object({ verdict:VerdictSchema, reason:z.string().min(1).max(400), confidence:ConfidenceSchema, passageId:z.string().optional(), quote:z.string().max(500).optional() });
+export type Verdict = z.infer<typeof VerdictSchema>;
+export type Confidence = z.infer<typeof ConfidenceSchema>;
+export type Source = z.infer<typeof SourceSchema>;
+export type Passage = { id:string; sourceId:string; sourceName:string; page:number; text:string; link?:string; fictional?:boolean; score?:number };
+export type Claim = { id:string; text:string; start:number; end:number; verdict:Verdict; reason:string; confidence:Confidence; evidence?:{quote:string; sourceName:string; page:number; link?:string; fictional?:boolean} };
+export const UploadMetaSchema = z.object({ name:z.string().min(1).max(200), mime:z.enum(['application/pdf','text/plain']), size:z.number().int().positive().lt(10*1024*1024) });

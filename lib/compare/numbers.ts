@@ -1,0 +1,4 @@
+type NumericFact={value:number;unit:'count'|'percent'};
+const numericFacts=(text:string):NumericFact[]=>[...text.matchAll(/(?<![\w])\d+(?:,\d{3})*(?:\.\d+)?%?/g)].flatMap(m=>{const value=Number(m[0].replace(/[, %]/g,''));if(Number.isInteger(value)&&value>=1900&&value<=2100)return[];return [{value,unit:m[0].endsWith('%')?'percent' as const:'count' as const}];});
+export function numbers(text:string):number[]{return numericFacts(text).map(x=>x.value);}
+export function compareNumbers(claim:string,passage:string):'match'|'mismatch'|'none'{const a=numericFacts(claim),b=numericFacts(passage);if(!a.length||!b.length)return 'none';const compatible=a.filter(x=>b.some(y=>y.unit===x.unit));if(!compatible.length)return 'none';if(compatible.some(x=>b.some(y=>y.unit===x.unit&&y.value===x.value)))return 'match';return 'mismatch';}

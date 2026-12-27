@@ -1,0 +1,2 @@
+import {NextResponse} from 'next/server';import {getDb} from '@/lib/db';
+export const runtime='nodejs';export async function DELETE(_req:Request,{params}:{params:Promise<{id:string}>}){const {id}=await params;const db=getDb();db.exec('BEGIN IMMEDIATE');try{db.prepare('DELETE FROM claims WHERE check_id=?').run(id);db.prepare('DELETE FROM sources WHERE check_id=?').run(id);db.prepare('DELETE FROM checks WHERE id=?').run(id);db.exec('COMMIT');}catch(error){db.exec('ROLLBACK');throw error;}return NextResponse.json({ok:true});}

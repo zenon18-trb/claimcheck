@@ -1,0 +1,22 @@
+[
+ {"claim":"AsterPay listed 48,000 active merchants in 2024.","source":"The fictional AsterPay service listed 48,000 active merchants in 2024.","verdict":"Supported"},
+ {"claim":"AsterPay listed 40,000 active merchants in 2023.","source":"The fictional AsterPay service listed 40,000 active merchants in 2023.","verdict":"Supported"},
+ {"claim":"AsterPay processed 12 million transfers in 2024.","source":"The fictional AsterPay service processed 12 million transfers in 2024.","verdict":"Supported"},
+ {"claim":"Average settlement time was 2.4 days in 2024.","source":"Average settlement time was 2.4 days in 2024.","verdict":"Supported"},
+ {"claim":"The trial included 900 shops in Q2 2024.","source":"The trial included 900 shops in Q2 2024.","verdict":"Supported"},
+ {"claim":"The service operated in four regions in 2024.","source":"The service operated in four regions in 2024.","verdict":"Supported"},
+ {"claim":"The fictional wallet offered QR payment checkout.","source":"The fictional wallet offered QR payment checkout.","verdict":"Supported"},
+ {"claim":"The pilot started in 2022.","source":"The pilot started in 2022.","verdict":"Supported"},
+ {"claim":"The service processed 12 million transfers in 2024.","source":"The fictional service processed 8 million transfers in 2024.","verdict":"Contradicted"},
+ {"claim":"Settlement averaged 1.8 days in 2024.","source":"Settlement averaged 2.8 days in 2024.","verdict":"Contradicted"},
+ {"claim":"The trial covered 900 shops in 2024.","source":"The trial covered 600 shops in 2024.","verdict":"Contradicted"},
+ {"claim":"The pilot launched in 2021.","source":"The pilot launched in 2023.","verdict":"Contradicted"},
+ {"claim":"The service listed 70,000 merchants in 2024.","source":"The service listed 48,000 merchants in 2024.","verdict":"Contradicted"},
+ {"claim":"The service grew by 20 percent in 2024.","source":"The service grew by 15 percent in 2024.","verdict":"Contradicted"},
+ {"claim":"The service reached a new record in 2024.","source":"The report describes merchant operations but gives no record claim.","verdict":"Unclear"},
+ {"claim":"The service reduced checkout friction.","source":"The report describes a pilot and does not measure checkout friction.","verdict":"Unclear"},
+ {"claim":"Customer trust rose in 2024.","source":"The source pack has no customer trust measurement.","verdict":"Unclear"},
+ {"claim":"The service was widely adopted.","source":"The source pack provides no adoption definition or figure.","verdict":"Unclear"},
+ {"claim":"AsterPay will lead the market next year.","source":"The planning memo says the team hopes to lead in the future.","verdict":"Not checkable"},
+ {"claim":"The service should expand to new regions.","source":"The source pack does not establish what the service should do.","verdict":"Not checkable"}
+]
